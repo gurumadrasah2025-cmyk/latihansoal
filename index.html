@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis Fikih: Sujud, Zakat, Puasa, Iktikaf</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f6f2;--card:#fff;--ink:#1d2b26;--mute:#5d6e67;--line:#cfdad3;--accent:#1f6b52;--accent-ink:#fff;--ok:#1f7a4d;--okbg:#e0f3e8;--bad:#a8332a;--badbg:#fbe5e2}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a17;--card:#1b2622;--ink:#e6efe9;--mute:#9fb2a9;--line:#2f413a;--accent:#5fc19a;--accent-ink:#0c1b15;--ok:#6fd6a0;--okbg:#17352a;--bad:#f08a80;--badbg:#3a1f1c}}
+:root[data-theme="dark"]{--bg:#121a17;--card:#1b2622;--ink:#e6efe9;--mute:#9fb2a9;--line:#2f413a;--accent:#5fc19a;--accent-ink:#0c1b15;--ok:#6fd6a0;--okbg:#17352a;--bad:#f08a80;--badbg:#3a1f1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;line-height:1.25;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 16px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .25s}
+.cnt{font:14px system-ui,sans-serif;color:var(--mute);margin-top:4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.q p{margin:0 0 10px;font-weight:700}
+label{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+label:hover{border-color:var(--accent)}
+input{margin-right:8px;accent-color:var(--accent)}
+label.ok{background:var(--okbg);border-color:var(--ok)}
+label.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{font:14px system-ui,sans-serif;margin-top:8px;color:var(--mute)}
+.nl{display:block;border:0;padding:0;margin:0 0 4px;font:600 14px system-ui,sans-serif;cursor:default}
+.nm{width:100%;font:16px system-ui,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin:0 0 6px}
+button{font:600 16px system-ui,sans-serif;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:12px 22px;cursor:pointer}
+button.alt{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-left:8px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#hasil{display:none;background:var(--card);border:2px solid var(--accent);border-radius:10px;padding:16px;margin:14px 0;text-align:center}
+#hasil strong{font-size:2rem;display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Kuis Fikih: Sujud, Zakat, Puasa, dan Iktikaf</h1>
+<p class="sub">25 soal pilihan ganda. Pilih satu jawaban tiap soal, lalu tekan Periksa jawaban.</p>
+<label for="nama" class="nl">Nama peserta</label><input type="text" id="nama" class="nm" placeholder="Tulis nama lengkap" autocomplete="name" maxlength="60">
+<div class="bar"><div class="track"><div class="fill" id="fill"></div></div><div class="cnt" id="cnt">Terjawab 0 dari 25</div></div>
+<div id="hasil" role="status"></div>
+<div id="soal"></div>
+<button id="cek">Periksa jawaban</button><button class="alt" id="ulang">Ulangi</button>
+</main>
+<script>
+var D=[
+["Ketika seseorang lupa melakukan salah satu sunah ab‘ad dalam salat, ia dianjurkan melakukan sujud ....",["syukur","tilawah","sahwi","biasa"],2],
+["Sujud sahwi dilakukan karena ....",["memperoleh nikmat yang besar","lupa atau ragu dalam pelaksanaan salat","membaca ayat sajdah","selesai membaca Al-Qur’an"],1],
+["Sujud syukur merupakan bentuk ....",["permohonan ampun karena lupa","rasa terima kasih kepada Allah atas nikmat atau terhindar dari bahaya","pengganti rakaat salat","penghormatan kepada sesama manusia"],1],
+["Sujud tilawah disunahkan ketika seseorang ....",["mendengar atau membaca ayat sajdah","selesai berpuasa","menerima zakat","selesai melaksanakan iktikaf"],0],
+["Perbedaan utama sujud syukur dan sujud tilawah terletak pada ....",["jumlah rakaat salat","sebab pelaksanaannya","waktu membayar zakat","bacaan azan"],1],
+["Jika seseorang ragu tentang jumlah rakaat yang telah dikerjakan, tindakan yang tepat menurut ketentuan sujud sahwi adalah ....",["langsung membatalkan salat","menambah rakaat tanpa pertimbangan","mengikuti ketentuan menghilangkan keraguan lalu melakukan sujud sahwi","mengganti salat dengan sedekah"],2],
+["Zakat menurut istilah adalah ....",["pemberian sukarela tanpa aturan","sejumlah harta tertentu yang wajib dikeluarkan menurut syariat untuk diberikan kepada golongan yang berhak","pinjaman kepada orang miskin","hadiah kepada kerabat"],1],
+["Zakat fitrah wajib ditunaikan oleh muslim yang memenuhi syarat pada bulan ....",["Muharam","Ramadan","Safar","Rajab"],1],
+["Waktu yang paling utama untuk mengeluarkan zakat fitrah adalah ....",["setelah salat Idulfitri","sebelum salat Idulfitri","setiap tanggal 10 Muharam","setelah bulan Zulhijah"],1],
+["Salah satu tujuan zakat adalah ....",["menumbuhkan sifat kikir","membersihkan harta dan membantu orang yang membutuhkan","membatasi hubungan sosial","menjadikan semua orang memiliki harta sama banyak"],1],
+["Orang yang berhak menerima zakat disebut ....",["muzaki","mustahik","amil saja","muallaf saja"],1],
+["Orang yang mengeluarkan zakat disebut ....",["mustahik","fakir","muzaki","gharim"],2],
+["Di bawah ini yang termasuk golongan penerima zakat adalah ....",["orang kaya yang berkecukupan","fakir dan miskin","orang yang sengaja menimbun harta","semua orang tanpa ketentuan"],1],
+["Puasa menurut istilah syariat berarti ....",["menahan diri dari makan saja","menahan diri dari hal-hal yang membatalkan puasa sejak terbit fajar sampai terbenam matahari disertai niat","tidak berbicara sepanjang hari","mengurangi waktu tidur"],1],
+["Puasa Ramadan hukumnya .... bagi setiap muslim yang memenuhi syarat.",["sunah","mubah","wajib","makruh"],2],
+["Salah satu hal yang membatalkan puasa apabila dilakukan dengan sengaja adalah ....",["tidur pada siang hari","makan dan minum","mandi","berkumur secara wajar"],1],
+["Puasa sunah Senin-Kamis dilaksanakan pada hari ....",["Ahad dan Selasa","Senin dan Kamis","Rabu dan Jumat","Jumat dan Sabtu"],1],
+["Seseorang yang sedang dalam perjalanan jauh dan memenuhi ketentuan rukhsah boleh tidak berpuasa Ramadan, kemudian ....",["tidak perlu mengganti selamanya","menggantinya pada hari lain sesuai ketentuan","membayar zakat fitrah dua kali","menggantinya dengan salat sunah"],1],
+["Contoh perilaku yang mencerminkan hikmah puasa adalah ....",["mudah marah ketika lapar","membiasakan sabar dan peduli kepada orang lain","menghindari semua kegiatan","merendahkan orang yang tidak berpuasa"],1],
+["Iktikaf adalah ....",["berdiam diri di masjid dengan niat beribadah kepada Allah","bepergian untuk berdagang","membagikan harta kepada fakir miskin","berpuasa tanpa sahur"],0],
+["Tempat utama untuk melaksanakan iktikaf adalah ....",["pasar","rumah makan","masjid","lapangan olahraga"],2],
+["Salah satu tujuan melaksanakan iktikaf adalah ....",["memperbanyak kesibukan duniawi","mendekatkan diri kepada Allah dengan memperbanyak ibadah","menghindari kewajiban sosial selamanya","mencari pujian manusia"],1],
+["Amalan yang tepat dilakukan selama iktikaf adalah ....",["memperbanyak zikir, membaca Al-Qur’an, dan salat sunah","bercanda hingga mengganggu jamaah","berjualan di dalam masjid","tidur sepanjang waktu tanpa beribadah"],0],
+["Seseorang yang berniat iktikaf kemudian keluar masjid tanpa keperluan yang dibenarkan dapat ....",["menyempurnakan iktikaf tanpa pengaruh apa pun","memengaruhi keabsahan atau kesinambungan iktikaf sesuai jenis iktikaf dan ketentuannya","memperoleh kewajiban zakat","mengganti iktikaf dengan puasa wajib"],1],
+["Sikap yang menunjukkan pemahaman terhadap hikmah iktikaf adalah ....",["menggunakan waktu di masjid untuk memperbanyak ibadah dan introspeksi diri","mengganggu orang yang sedang salat","menjadikan masjid tempat bermain","meninggalkan salat berjamaah tanpa alasan"],0]
+];
+var L="abcd",box=document.getElementById("soal");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function build(){
+ box.innerHTML=D.map(function(q,i){
+  return '<div class="q" id="q'+i+'"><p>'+(i+1)+'. '+esc(q[0])+'</p>'+q[1].map(function(o,j){
+   return '<label><input type="radio" name="r'+i+'" value="'+j+'">'+L[j]+'. '+esc(o)+'</label>'}).join('')+'<div class="fb"></div></div>';
+ }).join('');
+ box.querySelectorAll("input").forEach(function(el){el.addEventListener("change",prog)});
+ document.getElementById("hasil").style.display="none";
+ prog();
+}
+function ans(i){var c=document.querySelector('input[name="r'+i+'"]:checked');return c?+c.value:-1}
+function prog(){
+ var n=0;D.forEach(function(_,i){if(ans(i)>=0)n++});
+ document.getElementById("fill").style.width=(n/D.length*100)+"%";
+ document.getElementById("cnt").textContent="Terjawab "+n+" dari "+D.length;
+}
+document.getElementById("cek").onclick=function(){
+ var nm=document.getElementById("nama").value.trim(),h=document.getElementById("hasil");
+ if(!nm){h.textContent="Isi nama peserta dulu sebelum memeriksa jawaban.";h.style.display="block";document.getElementById("nama").focus();return}
+ var s=0,kosong=0;
+ D.forEach(function(q,i){
+  var a=ans(i),card=document.getElementById("q"+i),ls=card.querySelectorAll("label"),fb=card.querySelector(".fb");
+  ls.forEach(function(l){l.classList.remove("ok","bad")});
+  ls[q[2]].classList.add("ok");
+  if(a===q[2]){s++;fb.textContent="Benar."}
+  else if(a<0){kosong++;fb.textContent="Belum dijawab. Jawaban benar: "+L[q[2]]+"."}
+  else{ls[a].classList.add("bad");fb.textContent="Kurang tepat. Jawaban benar: "+L[q[2]]+"."}
+ });
+ h.innerHTML='<div>'+esc(nm)+'</div><strong>'+Math.round(s/D.length*100)+'</strong>Benar '+s+' dari '+D.length+(kosong?' ('+kosong+' belum dijawab)':'');
+ h.style.display="block";
+ h.scrollIntoView({behavior:"smooth",block:"center"});
+};
+document.getElementById("ulang").onclick=function(){build();window.scrollTo({top:0,behavior:"smooth"})};
+build();
+</script>
+</body>
+</html>
